@@ -1,0 +1,92 @@
+C:
+
+cd xampp
+
+cd mysql
+
+cd bin
+
+mysql -h localhost -u root -p
+
+create database FitMyGoela;
+
+use FitMyGoela;
+
+CREATE TABLE subscrição (
+    idsubscrição INT PRIMARY KEY AUTO_INCREMENT,
+    TiposSubscrições DOUBLE,
+    PersonalTrainer VARCHAR(45),
+    TipoFidelização VARCHAR(45)
+);
+
+CREATE TABLE Login (
+    idConta INT PRIMARY KEY AUTO_INCREMENT,
+    NomeUtilizador VARCHAR(45),
+    Senha VARCHAR(45)
+);
+
+CREATE TABLE CriarConta (
+    idConta INT PRIMARY KEY AUTO_INCREMENT,
+    Email VARCHAR(45),
+    NomeUtilizador VARCHAR(45),
+    Senha VARCHAR(45),
+    Subscrição DOUBLE,
+    InformaçõesPessoais VARCHAR(45),
+    subscrição_idsubscrição INT,
+    FOREIGN KEY (subscrição_idsubscrição) REFERENCES subscrição(idsubscrição)
+);
+
+
+CREATE TABLE IniciarSessão (
+    idConta INT PRIMARY KEY AUTO_INCREMENT,
+    CriarConta_idConta INT,
+    Login_idConta INT,
+    FOREIGN KEY (CriarConta_idConta) REFERENCES CriarConta(idConta),
+    FOREIGN KEY (Login_idConta) REFERENCES Login(idConta)
+);
+
+CREATE TABLE Perfil (
+    idPerfil INT PRIMARY KEY AUTO_INCREMENT,
+    GerirSub VARCHAR(45),
+    GestInfoConta VARCHAR(45),
+    GestInfoPessoais VARCHAR(45),
+    IniciarSessão_idConta INT,
+    FOREIGN KEY (IniciarSessão_idConta) REFERENCES IniciarSessão(idConta)
+);
+
+CREATE TABLE Aula (
+    idAula INT PRIMARY KEY AUTO_INCREMENT,
+    NomeAula VARCHAR(45),
+    DiaAula VARCHAR(45),
+    HoraAula VARCHAR(45),
+    Instrutor VARCHAR(45),
+    Sala INT
+);
+
+CREATE TABLE Reservas (
+    idReserves INT PRIMARY KEY AUTO_INCREMENT,
+    MinhaReserva VARCHAR(45),
+    TodasReservas VARCHAR(45),
+    Perfil_idPerfil INT,
+    FOREIGN KEY (Perfil_idPerfil) REFERENCES Perfil(idPerfil)
+);
+
+CREATE TABLE Treino (
+    idTreino INT PRIMARY KEY AUTO_INCREMENT,
+    TreinoPredefinido VARCHAR(45),
+    TreinosPessoais VARCHAR(45),
+    Perfil_idPerfil INT,
+    FOREIGN KEY (Perfil_idPerfil) REFERENCES Perfil(idPerfil)
+);
+
+CREATE TABLE Saude (
+    idSaude INT PRIMARY KEY AUTO_INCREMENT,
+    CalcIMC FLOAT,
+    `CalcRelCintura/altura` FLOAT,
+    CalcMassaMagra FLOAT,
+    CalcTMB FLOAT,
+    CalcTDEE FLOAT,
+    RegistoInfoData VARCHAR(45),
+    Perfil_idPerfil INT,
+    FOREIGN KEY (Perfil_idPerfil) REFERENCES Perfil(idPerfil)
+);
